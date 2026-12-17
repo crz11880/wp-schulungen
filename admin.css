@@ -1,0 +1,14 @@
+.wpts-admin-toolbar, .wpts-admin-fields { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.wpts-admin-toolbar { justify-content: space-between; margin-block: 12px; }
+.wpts-admin-toolbar h2 { margin: 0; }
+.wpts-admin-scroll { overflow-x: auto; }
+.wpts-calendar { table-layout: fixed; min-width: 700px; }
+.wpts-calendar td { height: 85px; border: 1px solid #dcdcde; padding: 4px; }
+.wpts-calendar th, .wpts-outside { background: #f0f0f1; }
+.wpts-day { display: block; padding: 4px; text-decoration: none; }
+.wpts-day span { float: right; }
+.wpts-event { display: block; margin-top: 3px; padding: 4px; border-left: 3px solid #307546; background: #e7f2e8; color: #18371f; text-decoration: none; overflow-wrap: anywhere; }
+.wpts-event small { display: block; }
+.wpts-editor { max-width: 750px; }
+.wpts-editor input[type="number"] { width: 7em; }
+.wpts-admin-fields label { white-space: nowrap; }

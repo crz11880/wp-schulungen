@@ -1,0 +1,55 @@
+.wpts-schulungen { display: grid; gap: 1rem; color: #242924; }
+.wpts-hero {
+    display: flex;
+    align-items: center;
+    min-height: clamp(160px, 21vw, 225px);
+    margin-bottom: 1.5rem;
+    padding: clamp(.9rem, 2.5vw, 1.75rem) clamp(1rem, 4vw, 2.75rem);
+    background: linear-gradient(125deg, #122e20, #245c41 72%, #386b4a);
+    color: #fff;
+    border-bottom: 4px solid #ffde00;
+    border-radius: 18px;
+}
+.wpts-hero-copy { max-width: 34rem; }
+.wpts-hero .wpts-hero-label { margin: 0 0 .65rem; color: #ffde00; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.wpts-hero h2 { margin: 0 0 .65rem; font-size: clamp(1.5rem, 3.5vw, 2.65rem); color: #fff; line-height: 1.08; }
+.wpts-hero p { margin: 0 0 1.1rem; color: #fff; max-width: 30rem; }
+.wpts-hero a, .wpts-hero a:visited { display: inline-block; padding: .55em .9em; border-radius: 2px; background: #ffde00; color: #202620; font-weight: 700; text-decoration: none; }
+.wpts-hero a:hover, .wpts-hero a:focus-visible { background: #ffed76; color: #202620; }
+.wpts-training-list { scroll-margin-top: 2rem; }
+.wpts-management { margin: 0 0 1rem; }
+.wpts-management a { display: inline-block; padding: .5em .9em; border: 1px solid #0a4d15; border-radius: 2px; color: #0a4d15; font-weight: 650; }
+.wpts-management a:hover { background: #e7f2e8; }
+.wpts-empty { padding: clamp(1rem, 3vw, 1.5rem); background: #f2f6f1; border-left: 4px solid #0a4d15; color: #242924; }
+.wpts-empty h2 { margin: 0 0 .45rem; line-height: 1.2; font-size: 1.25em; }
+.wpts-empty p { margin: 0; max-width: 62ch; }
+.wpts-schulungen [hidden] { display: none !important; }
+.wpts-course { display: flex; align-items: flex-start; gap: 1.15rem; padding: 1.15rem; background: #fff; border: 1px solid #dfe4dd; border-radius: 18px; }
+.wpts-image { width: 30%; flex: 0 0 30%; }
+.wpts-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; height: auto; display: block; border-radius: 12px; }
+.wpts-course-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wpts-course h2 { margin: 0 0 .45rem; line-height: 1.15; font-size: 1.4em; }
+.wpts-course p { margin: 0 0 .55rem; }
+.wpts-date { color: #0a4d15; font-weight: 650; }
+.wpts-occupancy { font-size: .9em; }
+.wpts-course progress { display: block; width: min(16rem, 100%); height: .6rem; margin-bottom: .8rem; accent-color: #0a4d15; }
+.wpts-status { font-weight: 700; }
+.wpts-booking summary { color: white; background: #0a4d15; padding: .5em .9em; cursor: pointer; border-radius: 2px; width: fit-content; }
+.wpts-booking form { display: grid; align-items: start; gap: .75rem; margin-top: .75rem; }
+.wpts-participants { display: grid; gap: .7rem; }
+.wpts-participants fieldset { display: grid; gap: .6rem; min-width: 0; padding: .75rem; margin: 0; border: 1px solid #dfe4dd; }
+.wpts-participants legend { padding-inline: .35rem; font-weight: 700; }
+.wpts-participants label { display: block; }
+.wpts-participants input, .wpts-participants textarea { display: block; box-sizing: border-box; width: 100%; margin-top: .2rem; }
+.wpts-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.wpts-booking button { justify-self: start; }
+.wpts-booking button:disabled { opacity: .65; cursor: default; }
+.wpts-booking .wpts-message { margin-top: .6em; }
+.wpts-booking .wpts-message:empty { display: none; }
+.wpts-privacy { justify-self: start; }
+@media (max-width: 620px) {
+    .wpts-course { display: block; }
+    .wpts-image { width: 100%; margin-bottom: .8rem; }
+    .wpts-image img { aspect-ratio: 2 / 1; }
+    .wpts-fields { grid-template-columns: 1fr; }
+}
