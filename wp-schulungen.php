@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Schulungen
  * Description: Schulungskalender im Backend und Online-Anmeldung per Block oder Shortcode.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: crz11880
@@ -13,7 +13,7 @@
 
 defined('ABSPATH') || exit;
 
-const WPTS_SCHULUNGEN_VERSION = '1.1.0';
+const WPTS_SCHULUNGEN_VERSION = '1.1.1';
 const WPTS_SCHULUNGEN_SCHEMA = 2;
 const WPTS_SCHULUNGEN_CAP = 'wpts_manage_trainings';
 const WPTS_SCHULUNGEN_ACTION = 'wpts_schulung_buchen';
@@ -224,11 +224,23 @@ function wpts_schulungen_render($attributes = []) {
         <?php foreach ($results as $course) :
             $free = max(0, $course->capacity - $course->booked);
             $heading = wp_unique_id('wpts-kurs-');
+            $booking_id = $heading . '-anmeldung';
+            $image = $course->image_id ? wp_get_attachment_image($course->image_id, 'medium_large') : '';
             $onsite = wpts_schulungen_is_onsite($course);
             ?>
             <article class="wpts-course" aria-labelledby="<?php echo esc_attr($heading); ?>">
-                <?php if ($course->image_id) : ?>
-                    <div class="wpts-image"><?php echo wp_get_attachment_image($course->image_id, 'medium_large'); ?></div>
+                <?php if ($image) :
+                    $bookable = $free && $can_book;
+                    $image_url = $bookable ? '#' . $booking_id : wp_get_attachment_url($course->image_id);
+                    $image_label = ($bookable ? 'Zur Anmeldung: ' : 'Bild öffnen: ') . $course->title;
+                    ?>
+                    <div class="wpts-image">
+                        <?php if ($image_url) : ?>
+                            <a class="wpts-image-link" href="<?php echo esc_url($image_url); ?>" aria-label="<?php echo esc_attr($image_label); ?>" <?php if ($bookable) : ?>data-open-booking<?php endif; ?>><?php echo $image; ?></a>
+                        <?php else : ?>
+                            <?php echo $image; ?>
+                        <?php endif; ?>
+                    </div>
                 <?php endif; ?>
                 <div class="wpts-course-body">
                     <p class="wpts-date"><?php echo esc_html(wpts_schulungen_when($course) . ' · ' . ($onsite ? 'Vor Ort' : $course->platform)); ?></p>
@@ -244,7 +256,7 @@ function wpts_schulungen_render($attributes = []) {
                     <?php elseif (!$can_book) : ?>
                         <p>Die Online-Anmeldung ist derzeit nicht verfügbar.</p>
                     <?php else : ?>
-                        <details class="wpts-booking">
+                        <details class="wpts-booking" id="<?php echo esc_attr($booking_id); ?>">
                             <summary>Jetzt anmelden</summary>
                             <form method="post" action="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" data-free="<?php echo esc_attr($free); ?>">
                                 <input type="hidden" name="action" value="<?php echo esc_attr(WPTS_SCHULUNGEN_ACTION); ?>">
