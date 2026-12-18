@@ -167,27 +167,33 @@ function wpts_schulungen_save_course() {
     }
 
     $error = '';
-    if (!$id) {
-        $saved = $wpdb->insert($courses, $data) !== false;
-        $id = $wpdb->insert_id;
-    } else {
-        $saved = false;
-        if ($wpdb->query('START TRANSACTION') !== false) {
-            try {
+    $saved = false;
+    if ($wpdb->query('START TRANSACTION') !== false) {
+        try {
+            $written = false;
+            $published_before = false;
+            if (!$id) {
+                $written = $wpdb->insert($courses, $data) !== false;
+                $id = $wpdb->insert_id;
+            } else {
                 // Booking and editing both acquire this lock before checking capacity.
-                $current = $wpdb->get_var($wpdb->prepare("SELECT id FROM $courses WHERE id = %d FOR UPDATE", $id));
+                $current = $wpdb->get_row($wpdb->prepare("SELECT published FROM $courses WHERE id = %d FOR UPDATE", $id));
                 if ($current) {
+                    $published_before = (bool) $current->published;
                     $booked = $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $attendees WHERE course_id = %d", $id));
                     if ($booked !== null && $data['capacity'] < (int) $booked) {
                         $error = 'Die Teilnehmergrenze darf nicht unter der Zahl bereits gebuchter Plätze liegen.';
-                    } elseif ($booked !== null && $wpdb->update($courses, $data, ['id' => $id]) !== false) {
-                        $saved = $wpdb->query('COMMIT') !== false;
+                    } elseif ($booked !== null) {
+                        $written = $wpdb->update($courses, $data, ['id' => $id]) !== false;
                     }
                 }
-            } finally {
-                if (!$saved) {
-                    $wpdb->query('ROLLBACK');
-                }
+            }
+            if ($written && (!$data['published'] || $published_before || wpts_newsletter_enqueue($id, $data['starts_at']))) {
+                $saved = $wpdb->query('COMMIT') !== false;
+            }
+        } finally {
+            if (!$saved) {
+                $wpdb->query('ROLLBACK');
             }
         }
     }
@@ -348,6 +354,7 @@ function wpts_schulungen_admin_page() {
             <a href="<?php echo esc_url(wpts_schulungen_admin_url()); ?>">Monatskalender</a>
             <?php if (current_user_can('manage_options')) : ?>
                 · <a href="<?php echo esc_url(wpts_schulungen_admin_url(['settings' => 1])); ?>">Einstellungen</a>
+                · <a href="<?php echo esc_url(wpts_schulungen_admin_url(['newsletter' => 1])); ?>">Schulungsverteiler</a>
             <?php endif; ?>
         </p>
         <?php if (!empty($input['saved'])) : ?>
@@ -364,6 +371,8 @@ function wpts_schulungen_admin_page() {
         <?php
         if (isset($input['settings']) && current_user_can('manage_options')) {
             wpts_schulungen_settings_page();
+        } elseif (isset($input['newsletter']) && current_user_can('manage_options')) {
+            wpts_newsletter_admin();
         } elseif (isset($input['delete'])) {
             wpts_schulungen_delete_page(absint(wpts_schulungen_text($input, 'delete')), !empty($input['changed']));
         } elseif (isset($input['edit'])) {

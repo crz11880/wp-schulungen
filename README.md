@@ -8,6 +8,7 @@ Ein deutschsprachiges WordPress-Plugin für Online- und Präsenzschulungen mit �
 - Bestätigungsmails mit Kalenderdownload (`.ics`), online mit Einwahllink und vor Ort mit Anschrift
 - WordPress-Mailversand oder optional SMTP für Schulungsmails
 - Teilnehmerlisten und eine eigene WordPress-Berechtigung für die Schulungsverwaltung
+- Optionaler Schulungsverteiler mit E-Mail-Bestätigung und Abmeldelink
 
 ## Installation
 
@@ -17,6 +18,8 @@ Ein deutschsprachiges WordPress-Plugin für Online- und Präsenzschulungen mit �
 4. Den Block **Schulungstermine** oder den Shortcode `[schulungen_termine]` in eine Seite oder einen Beitrag einfügen. Für die Liste mit Banner `[schulungen_termine banner="yes"]` verwenden.
 
 Administratoren können die Berechtigung **Schulungen verwalten** im WordPress-Profil anderer Benutzer vergeben. Der Backend-Link in der Terminliste erscheint nur für angemeldete Benutzer mit dieser Berechtigung.
+
+Unter **Schulungen → Schulungsverteiler** können Administratoren die standardmäßig ausgeschaltete Funktion aktivieren, Adressen einsehen oder manuell einen Bestätigungslink verschicken. Nur bestätigte Adressen werden über neu veröffentlichte Termine benachrichtigt. Der Versand läuft im Hintergrund über WP-Cron; das Abschalten blendet die Anmeldung aus und verwirft offene Benachrichtigungen.
 
 **Voraussetzungen:** WordPress 6.3 oder neuer, PHP 7.4 oder neuer und eine InnoDB-fähige Datenbank.
 

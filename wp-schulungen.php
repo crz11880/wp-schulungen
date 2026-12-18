@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Schulungen
  * Description: Schulungskalender im Backend und Online-Anmeldung per Block oder Shortcode.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: crz11880
@@ -13,8 +13,8 @@
 
 defined('ABSPATH') || exit;
 
-const WPTS_SCHULUNGEN_VERSION = '1.0.0';
-const WPTS_SCHULUNGEN_SCHEMA = 1;
+const WPTS_SCHULUNGEN_VERSION = '1.1.0';
+const WPTS_SCHULUNGEN_SCHEMA = 2;
 const WPTS_SCHULUNGEN_CAP = 'wpts_manage_trainings';
 const WPTS_SCHULUNGEN_ACTION = 'wpts_schulung_buchen';
 
@@ -33,6 +33,9 @@ function wpts_schulungen_activate($network_wide) {
     }
 }
 register_activation_hook(__FILE__, 'wpts_schulungen_activate');
+register_deactivation_hook(__FILE__, function () {
+    wp_clear_scheduled_hook(WPTS_NEWSLETTER_CRON);
+});
 
 function wpts_schulungen_install_schema() {
     global $wpdb;
@@ -72,7 +75,8 @@ function wpts_schulungen_install_schema() {
         UNIQUE KEY calendar_hash (calendar_hash)
     ) ENGINE=InnoDB $collation;");
 
-    foreach ([$courses, $attendees] as $table) {
+    wpts_newsletter_schema($collation);
+    foreach (array_merge([$courses, $attendees], wpts_newsletter_tables()) as $table) {
         $status = $wpdb->get_row($wpdb->prepare('SHOW TABLE STATUS WHERE Name = %s', $table));
         if (!$status || strcasecmp($status->Engine, 'InnoDB') !== 0) {
             return false;
@@ -206,7 +210,8 @@ function wpts_schulungen_render($attributes = []) {
     }
     if (!$results) {
         return $opening . '<div class="wpts-empty"><h2>Aktuell sind keine Schulungstermine online</h2>'
-            . '<p>Schön, dass Sie sich für unsere Schulungen interessieren! Sobald neue Termine feststehen, finden Sie sie hier. Schauen Sie gerne wieder vorbei.</p></div></div>';
+            . '<p>Schön, dass Sie sich für unsere Schulungen interessieren! Sobald neue Termine feststehen, finden Sie sie hier. Schauen Sie gerne wieder vorbei.</p></div>'
+            . wpts_newsletter_form() . '</div>';
     }
     $keys = wpts_schulungen_turnstile();
     $can_book = $keys['site'] !== '' && $keys['secret'] !== '';
@@ -274,9 +279,10 @@ function wpts_schulungen_render($attributes = []) {
         <?php endforeach; ?>
     </div>
     <?php
-    return $opening . ob_get_clean() . '</div>';
+    return $opening . ob_get_clean() . wpts_newsletter_form() . '</div>';
 }
 
 require_once __DIR__ . '/mail.php';
 require_once __DIR__ . '/booking.php';
 require_once __DIR__ . '/admin.php';
+require_once __DIR__ . '/newsletter.php';

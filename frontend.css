@@ -17,6 +17,11 @@
 .wpts-hero a, .wpts-hero a:visited { display: inline-block; padding: .55em .9em; border-radius: 2px; background: #ffde00; color: #202620; font-weight: 700; text-decoration: none; }
 .wpts-hero a:hover, .wpts-hero a:focus-visible { background: #ffed76; color: #202620; }
 .wpts-training-list { scroll-margin-top: 2rem; }
+.wpts-newsletter { margin-top: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem); background: #f2f6f1; color: #242924; border: 1px solid #dfe4dd; border-radius: 18px; }
+.wpts-newsletter h2 { margin: 0 0 .45rem; }
+.wpts-newsletter form { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-block: .75rem; }
+.wpts-newsletter label { display: grid; flex: 1 1 14rem; gap: .3rem; }
+.wpts-newsletter input { box-sizing: border-box; width: 100%; }
 .wpts-management { margin: 0 0 1rem; }
 .wpts-management a { display: inline-block; padding: .5em .9em; border: 1px solid #0a4d15; border-radius: 2px; color: #0a4d15; font-weight: 650; }
 .wpts-management a:hover { background: #e7f2e8; }
