@@ -31,9 +31,6 @@
 .wpts-schulungen [hidden] { display: none !important; }
 .wpts-course { display: flex; align-items: flex-start; gap: 1.15rem; padding: 1.15rem; background: #fff; border: 1px solid #dfe4dd; border-radius: 18px; }
 .wpts-image { width: 30%; flex: 0 0 30%; }
-.wpts-image-link { display: block; border-radius: 12px; }
-.wpts-image-link:hover { filter: brightness(.9); }
-.wpts-image-link:focus-visible { outline: 3px solid #0a4d15; outline-offset: 3px; }
 .wpts-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; height: auto; display: block; border-radius: 12px; }
 .wpts-course-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .wpts-course h2 { margin: 0 0 .45rem; line-height: 1.15; font-size: 1.4em; }

@@ -1,16 +1,5 @@
 "use strict";
 
-document.querySelectorAll(".wpts-image-link[data-open-booking]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const booking = document.getElementById(link.hash.slice(1));
-        if (!booking) return;
-        event.preventDefault();
-        booking.open = true;
-        booking.querySelector("summary").focus();
-    });
-});
-
 document.querySelectorAll(".wpts-booking").forEach((booking) => {
     const form = booking.querySelector("form");
     const fields = form.querySelector(".wpts-participants");
